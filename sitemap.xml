@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://yourdomain.com/</loc>
+    <loc>https://calculate-age-production.up.railway.app/</loc>
     <lastmod>2024-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://yourdomain.com/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yourdomain.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://calculate-age-production.up.railway.app/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calculate-age-production.up.railway.app/?lang=en"/>
   </url>
 </urlset>
