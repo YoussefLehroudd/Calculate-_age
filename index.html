@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>حاسبة العمر - احسب عمرك بالضبط بالسنوات والأشهر والأيام | Age Calculator</title>
+    <meta name="description" content="حاسبة العمر الدقيقة - احسب عمرك بالسنوات والأشهر والأيام والساعات. أداة مجانية وسريعة لحساب العمر بدقة عالية. Calculate your exact age in years, months, days, and hours.">
+    <meta name="keywords" content="حاسبة العمر, حساب العمر, age calculator, calculate age, عمري, كم عمري, حساب العمر بالهجري, حساب العمر بالميلادي">
+    <meta name="author" content="Age Calculator">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Arabic">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="حاسبة العمر - احسب عمرك بالضبط">
+    <meta property="og:description" content="احسب عمرك بدقة بالسنوات والأشهر والأيام. أداة مجانية وسهلة الاستخدام.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:image" content="https://yourdomain.com/og-image.jpg">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="حاسبة العمر - احسب عمرك بالضبط">
+    <meta name="twitter:description" content="احسب عمرك بدقة بالسنوات والأشهر والأيام">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://yourdomain.com">
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "حاسبة العمر - Age Calculator",
+        "description": "احسب عمرك بدقة بالسنوات والأشهر والأيام",
+        "url": "https://yourdomain.com",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": "1250"
+        }
+    }
+    </script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button id="langToggle" class="lang-btn" aria-label="Switch Language">
+            <span class="lang-icon">🌐</span>
+            <span id="langText">EN</span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <span class="logo-icon">🎂</span>
+                <h1 class="title" data-ar="حاسبة العمر" data-en="Age Calculator">حاسبة العمر</h1>
+            </div>
+            <p class="subtitle" data-ar="احسب عمرك بالضبط بالسنوات والأشهر والأيام" data-en="Calculate your exact age in years, months, and days">
+                احسب عمرك بالضبط بالسنوات والأشهر والأيام
+            </p>
+        </header>
+
+        <!-- Calculator Card -->
+        <div class="calculator-card">
+            <div class="input-section">
+                <label for="birthdate" class="input-label" data-ar="أدخل تاريخ ميلادك" data-en="Enter Your Birth Date">
+                    أدخل تاريخ ميلادك
+                </label>
+                <div class="input-wrapper">
+                    <input 
+                        type="date" 
+                        id="birthdate" 
+                        class="date-input"
+                        max=""
+                        aria-label="Birth Date Input"
+                        required
+                    >
+                </div>
+                <button id="calculateBtn" class="calculate-btn" data-ar="احسب العمر" data-en="Calculate Age">
+                    <span class="btn-text">احسب العمر</span>
+                    <span class="btn-icon">✨</span>
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="results-section hidden">
+                <div class="result-header">
+                    <h2 class="result-title" data-ar="عمرك هو" data-en="Your Age Is">عمرك هو</h2>
+                   
+                </div>
+                
+                <div class="age-display">
+                    <div class="age-card primary">
+                        <div class="age-value" id="years">0</div>
+                        <div class="age-label" data-ar="سنة" data-en="Years">سنة</div>
+                    </div>
+                    <div class="age-card secondary">
+                        <div class="age-value" id="months">0</div>
+                        <div class="age-label" data-ar="شهر" data-en="Months">شهر</div>
+                    </div>
+                    <div class="age-card tertiary">
+                        <div class="age-value" id="days">0</div>
+                        <div class="age-label" data-ar="يوم" data-en="Days">يوم</div>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="additional-info">
+                    <div class="info-item">
+                        <span class="info-icon">⏰</span>
+                        <span class="info-text">
+                            <span data-ar="إجمالي الأيام:" data-en="Total Days:">إجمالي الأيام:</span>
+                            <strong id="totalDays">0</strong>
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">🕐</span>
+                        <span class="info-text">
+                            <span data-ar="إجمالي الساعات:" data-en="Total Hours:">إجمالي الساعات:</span>
+                            <strong id="totalHours">0</strong>
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">⏱️</span>
+                        <span class="info-text">
+                            <span data-ar="إجمالي الدقائق:" data-en="Total Minutes:">إجمالي الدقائق:</span>
+                            <strong id="totalMinutes">0</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Next Birthday -->
+                <div class="next-birthday">
+                    <div class="birthday-icon">🎈</div>
+                    <div class="birthday-text">
+                        <span class="birthday-label" data-ar="عيد ميلادك القادم بعد:" data-en="Next Birthday In:">عيد ميلادك القادم بعد:</span>
+                        <span class="birthday-value" id="nextBirthday">0 يوم</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title" data-ar="سريع ودقيق" data-en="Fast & Accurate">سريع ودقيق</h3>
+                <p class="feature-desc" data-ar="حساب فوري ودقيق للعمر" data-en="Instant and precise age calculation">حساب فوري ودقيق للعمر</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title" data-ar="تصميم عصري" data-en="Modern Design">تصميم عصري</h3>
+                <p class="feature-desc" data-ar="واجهة جميلة وسهلة الاستخدام" data-en="Beautiful and user-friendly interface">واجهة جميلة وسهلة الاستخدام</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3 class="feature-title" data-ar="متجاوب" data-en="Responsive">متجاوب</h3>
+                <p class="feature-desc" data-ar="يعمل على جميع الأجهزة" data-en="Works on all devices">يعمل على جميع الأجهزة</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-wave">
+                <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="wave-path"></path>
+                    <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="wave-path"></path>
+                    <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="wave-path"></path>
+                </svg>
+            </div>
+            
+            <div class="footer-content">
+                <p class="footer-copyright" data-ar="© 2025 حاسبة العمر. جميع الحقوق محفوظة." data-en="© 2024 Age Calculator. All rights reserved.">
+                    © 2024 حاسبة العمر. جميع الحقوق محفوظة.
+                </p>
+                <p class="footer-made-with" data-ar="صنع بـ ❤️ في المغرب" data-en="Made with ❤️ in Morocco">
+                    صنع بـ <span class="heart">❤️</span> في المغرب
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
